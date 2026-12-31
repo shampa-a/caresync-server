@@ -3,7 +3,9 @@ import cors from "cors";
 import express, { type ErrorRequestHandler } from "express";
 import { auth } from "./config/auth.js";
 import { env } from "./config/env.js";
-import { requireAuth, requireRole } from "./middleware/auth.js";
+import { requireAuth } from "./middleware/auth.js";
+import { adminRoutes } from "./routes/admin.js";
+import { doctorRoutes } from "./routes/doctors.js";
 
 export const app = express();
 
@@ -22,9 +24,8 @@ app.get("/api/me", requireAuth, (req, res) => {
   res.json(req.user);
 });
 
-app.get("/api/admin/ping", requireAuth, requireRole("admin"), (_req, res) => {
-  res.json({ message: "Admin access confirmed" });
-});
+app.use("/api/doctors", doctorRoutes);
+app.use("/api/admin", adminRoutes);
 
 app.use((_req, res) => {
   res.status(404).json({ message: "Route not found" });
