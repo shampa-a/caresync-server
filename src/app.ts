@@ -37,4 +37,3 @@ const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
 app.use(errorHandler);
 
 export default app;
-export default app;
