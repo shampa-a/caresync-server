@@ -6,6 +6,7 @@ import { env } from "./config/env.js";
 import { requireAuth } from "./middleware/auth.js";
 import { adminRoutes } from "./routes/admin.js";
 import { doctorRoutes } from "./routes/doctors.js";
+import { specialistRoutes } from "./routes/specialists.js";
 
 export const app = express();
 
@@ -24,6 +25,7 @@ app.get("/api/me", requireAuth, (req, res) => {
   res.json(req.user);
 });
 
+app.use("/api/specialists", specialistRoutes);
 app.use("/api/doctors", doctorRoutes);
 app.use("/api/admin", adminRoutes);
 
